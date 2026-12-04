@@ -4,7 +4,9 @@ Procedimento do verbo `aderencia`. Mede quanto o código de UI e a aplicação e
 
 A avaliação é somente leitura. A única gravação é o relatório `docs/design/ADERENCIA.md`. Para julgar só o que uma mudança causou (branch, PR ou trabalho local), use o verbo `revisar` ([`./revisar.md`](./revisar.md)), que aplica esta mesma rubrica ao diff.
 
-## Rubrica v31
+## Rubrica v32
+
+Mudanças desde a v31 (04/12/2026): B7 novo (projeto React que usa a `_lib-react`: submódulo, versão pelo ponteiro, sem tag nem npm, kit do próprio projeto e CSS da lib depois) e K11 novo (peça que a lib tem reimplementada à mão; classe `cr-` escrita no projeto), com as buscas. Escopo: B7 só em projeto com `_lib-react`; K11 nas páginas do Admin desse projeto; n/a nos demais.
 
 Mudanças desde a v30 (24/11/2026): P3 cobra a raiz da página em `.cm-page` (o espaçamento de 20 px entre a barra de ferramentas, as seções, os cartões e as tabelas é o `gap` do `.cm-page`, que só vale para filhos diretos; sem ele as seções colam, e foi o defeito do Início do DConnect, aprovado só por leitura), com a busca da raiz da página e a medição do respiro na parte N. Mudanças da v29 para a v30 (22/11/2026): K8 cobra a regra de remover vínculo (tirar um item de uma lista ou agrupamento confirma com "remover" e diz que o cadastro continua; "excluir" só apaga o registro), com a busca dos textos de confirmação; num rascunho que só grava com o Salvar, tirar um item dispensa a confirmação. Mudanças da v28 para a v29 (22/11/2026): na seção Avalonia, K3 cobra colunas sem `*` e o redimensionamento ligado (com o arraste na parte N), e C1 cobra os campos sem cor própria; busca das colunas proporcionais e das cores nos campos em `.axaml`.
 
@@ -48,6 +50,7 @@ Projeto com `*.axaml` e o tema `CoLib.Ui.Avalonia` (seção "Avalonia" de [`./ad
 | B4 | Toda entrada HTML declara `<link rel="icon">` para `colibri.ico`, servido de pasta pública; nenhum ícone padrão do framework ou da identidade anterior. | E |
 | B5 | Ícones só de Bootstrap Icons (`bi-`): nenhuma outra família, nenhum PNG/GIF como ícone ou carregamento, nenhum emoji como ícone. Exceção do kit (seção 7, figuras de comida e de alérgeno): figura de categoria em Phosphor light e pictograma de alérgeno em Tabler outline (com Phosphor onde faltar), em SVG local, na cor do texto e sempre com o nome, nas telas de toque e no admin que escolhe essas figuras; nenhuma figura desses conjuntos em ação, navegação ou estado. | E |
 | B6 | `PRODUCT.md`, `DESIGN.md` e `docs/design/DECISOES.md` presentes; `DESIGN.md` com os oito H2 na ordem e as regras nomeadas da tabela "Regras nomeadas" do mapeamento; `impeccable doctor --json` sem findings de `PRODUCT.md`, `DESIGN.md` ou sidecar. | E |
+| B7 | Projeto React com a `react-lib`: ela é submódulo git (`_lib-react`) e a versão é o commit apontado, sem tag (nenhuma URL `#componentes-v…` nem dependência da lib no `package.json`, nenhum registro citando tag); a lib é lida da pasta do submódulo (alias e `paths`), com um só React; CSS na ordem `colibri-ui.css` do projeto → `react-components.css` → CSS do projeto, sem importar nenhum `colibri-ui/` de dentro da lib; CI baixa o submódulo. n/a sem `_lib-react`. | E |
 
 ### C. Cores e tema (kit seção 2)
 
@@ -104,6 +107,7 @@ Projeto com `*.axaml` e o tema `CoLib.Ui.Avalonia` (seção "Avalonia" de [`./ad
 | K8 ★ | Ação destrutiva em dois passos: excluir, zerar ou cancelar passa pela confirmação que nomeia o alvo (`.cm-dialog`; no perfil Operação, a folha), ou executa na hora com "Desfazer" na notificação; nenhuma exclusão num clique só. Tirar um item de uma lista ou de um agrupamento (vínculo) também confirma, com o verbo "remover" no texto e no botão principal e a frase de que o cadastro continua; "excluir" fica para o que apaga o registro. Num rascunho que só grava com o Salvar, tirar um item dispensa a confirmação, com o rótulo "remover" e o Cancelar que desfaz. | E, N |
 | K9 | Painel de operação (seção 7): página do Admin sem a lateral, na escala do Admin (nenhum `.ct-*` nem tamanho ou peso próprio); as três vistas trocadas por `.cm-btn-group` com `.cm-btn--toggle`, a Lista como padrão e a última vista guardada; Lista em `.cm-master` com o detalhe ao lado; Kanban livre em `.cm-tiles` e colunado em `.cm-board`, com os finais recolhidos e nenhum cartão arrastável; cartão `.cm-tile` com origem, tempo, menu, número, valor, cliente e etiquetas; tipo do pedido em `.cm-tag--entrega`, `--mesa`, `--balcao`, `--ficha` ou `--retirada` (só a Retirada cheia), sem ícone; origem sempre em `.cm-origem` com o logo e o nome; menu de ações com as ações do estado e a destrutiva por último. n/a sem painel de operação. | E, N |
 | K10 | Regra do teclado na fila: setas andam entre os pedidos (um só `tabindex="0"`), Enter abre o menu de ações, Ctrl+Enter o detalhe (ou as abas, na Lista), ← → trocam a aba, `/` vai à busca, Esc fecha e devolve o foco; os atalhos da vista à vista em `.cm-shortcuts`. n/a sem painel de operação. | E, N |
+| K11 | Componentes da `react-lib` (projeto com `_lib-react`, páginas do Admin): peça que o catálogo da lib tem (botão, campo, etiqueta, tabela, diálogo, aviso, grupo de botões) vem da lib, não de marcação `cm-` reescrita na página nem de componente próprio duplicado (exceção: o componente do projeto que desenha pela lib por dentro e mantém a API); nenhuma classe `cr-` escrita nem sobrescrita por seletor interno no projeto. Peça que a lib não tem e é genérica: registrada no `DECISOES.md` como candidata à lib. n/a sem `_lib-react`. | E |
 
 ### A. Acessibilidade e movimento (página; kit seções 2 "Foco", 4, 5 "Celular e zoom" e 8; Operação, seção 9 "Movimento")
 
@@ -211,6 +215,8 @@ Busque no código de UI do projeto, excluindo a pasta copiada do kit (`colibri-u
 - K3 (Avalonia): `<DataGrid[A-Za-z]*Column\b[^>]*Width="[0-9.]*\*"` (coluna proporcional) e `CanUserResizeColumns="False"`
 - C1 (Avalonia): `<(TextBox|ComboBox|NumericUpDown)\b[^>]*(BorderBrush|Background|Foreground)=` (cor própria no campo)
 - K2 (Avalonia): `<Button\b[^>]*Classes="[^"]*acao-linha` sem `AutomationProperties.Name` (confira o elemento inteiro)
+- B7: `componentes-v|@colibri/react-components|react-lib\.git` em `package.json` e nos workflows (tag ou dependência por npm da lib), `colibri-ui/colibri-ui\.css` importado de dentro de `_lib-react` e `_lib-react` ausente do `.gitmodules`
+- K11: `\bcr-[a-z]` em `.ts`, `.tsx` e `.css` fora da lib (classe da lib escrita ou sobrescrita no projeto); `className="cm-(btn|input|tag|dialog|notice|alert|table)` em `.tsx` onde o catálogo da lib tem a peça
 - K7: `draggable|drag-handle|is-drop-|onDragOver|dragover` (linha inteira arrastável, alça ou barra de soltura com CSS próprio)
 - K5: `\bconfirm\(|\balert\(`
 - K6: `box-shadow|border-radius|border-left:\s*\d+px\s+solid` (sombra decorativa, canto fora da escala, faixa colorida num lado só)
