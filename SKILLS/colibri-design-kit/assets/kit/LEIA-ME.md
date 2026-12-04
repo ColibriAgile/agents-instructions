@@ -78,6 +78,10 @@ Kit da linha visual comum das aplicações Colibri, para adotar em qualquer uma 
 
 Mais recente no topo. Todos os arquivos do kit são mantidos à mão.
 
+- **04/12/2026 (React com a `react-lib`):** nenhuma mudança nos arquivos do kit; a skill passa a dizer como um projeto React usa os componentes da `react-lib` (`componentes/`).
+  - **Regra:** nenhuma regra visual nova. A lib entra como submódulo git (`_lib-react`) e a versão é o commit apontado: sem tag, sem npm; atualizar é subir o ponteiro. O projeto carrega o `colibri-ui.css` dele, depois o `react-components.css` da lib, e não importa o `colibri-ui/` de dentro da lib (cópia que anda atrasada). Prefixo `cr-` é da lib. A lib é só do perfil Admin: nunca nas telas de toque nem no painel de chamados.
+  - **Implementação:** seção "Componentes React da Colibri" em `references/adocao-por-framework.md`; itens B7 e K11 na rubrica v32.
+
 - **22/11/2026 (Catálogo: remover vínculo, arrasto no AngularJS e DevExtreme 19.2):** aprendido na refatoração do Colibri Catálogo (Combo, Classe, Observação, Promoção, Local de produção e shell).
   - **Regra:** a ação destrutiva (seção 7) distingue remover um vínculo de excluir um cadastro: tirar um item de uma lista ou agrupamento confirma com o verbo "remover" e diz que o cadastro continua. Num rascunho que só grava com o Salvar, tirar um item dispensa a confirmação: o rótulo diz "remover" e o Cancelar desfaz.
   - **Implementação:** nenhuma mudança de CSS.
