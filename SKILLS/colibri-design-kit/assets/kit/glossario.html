@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="colibri-base.css">
 <link rel="stylesheet" href="colibri-ui.css">
 <style>
+    /* O colibri-ui.css trava html e body em 100% sem rolagem (o shell rola por dentro): numa página de documento a rolagem volta ao navegador. */
+    html, body { height: auto; overflow: auto; }
     body { margin: 0; background: var(--cm-bg, var(--cm-surface-2)); color: var(--cm-ink); font-family: var(--cm-font); font-size: 13px; }
     .g { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
     .g h1 { margin: 0 0 4px; font-size: 18px; }
