@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossário do Design Kit</title>
+<!-- Usa os arquivos do próprio kit (esta pasta): o que aparece aqui é o que a tela mostra. -->
+<link rel="stylesheet" href="icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="colibri-base.css">
+<link rel="stylesheet" href="colibri-ui.css">
+<style>
+    body { margin: 0; background: var(--cm-bg, var(--cm-surface-2)); color: var(--cm-ink); font-family: var(--cm-font); font-size: 13px; }
+    .g { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+    .g h1 { margin: 0 0 4px; font-size: 18px; }
+    .g > p { margin: 0 0 16px; color: var(--cm-ink-2); }
+    .g-tema { float: right; }
+    .g-indice { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 20px; padding: 10px 14px; background: var(--cm-surface); border: 1px solid var(--cm-line); border-radius: var(--cm-radius); }
+    .g-indice a { color: var(--cm-accent-ink); text-decoration: none; }
+    .g-indice a:hover { text-decoration: underline; }
+    .g h2 { margin: 28px 0 10px; padding-top: 4px; font-size: 15px; }
+    .g-termo { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px; margin: 0 0 10px; padding: 14px 16px; background: var(--cm-surface); border: 1px solid var(--cm-line); border-radius: var(--cm-radius); }
+    .g-termo h3 { margin: 0 0 6px; font-size: 14px; }
+    .g-termo p { margin: 0 0 6px; color: var(--cm-ink-2); }
+    .g-termo > :last-child { align-self: start; }
+    .g-termo code { color: var(--cm-ink); font-family: var(--cm-mono); font-size: 12px; background: var(--cm-surface-2); padding: 1px 5px; border-radius: var(--cm-radius-sm); }
+    .g-nao { color: var(--cm-warning); }
+    .g-ex { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+    .g-ex--col { flex-direction: column; align-items: stretch; }
+    .g-sem { padding: 10px 12px; color: var(--cm-ink-3); background: var(--cm-surface-2); border: 1px dashed var(--cm-line); border-radius: var(--cm-radius); }
+    .g .cm-dialog { position: static; transform: none; margin: 0; max-width: 420px; }
+    .g .cm-drawer { position: static; transform: none; visibility: visible; width: auto; max-width: 360px; height: auto; border: 1px solid var(--cm-line); }
+    .g .cm-menu { position: static; display: block; float: none; margin: 0; list-style: none; }
+    @media (max-width: 760px) { .g-termo { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="g">
+    <div class="g-tema cm-btn-group" role="group" aria-label="Tema">
+        <button type="button" class="cm-btn" onclick="document.documentElement.dataset.theme='light'">Claro</button>
+        <button type="button" class="cm-btn" onclick="document.documentElement.dataset.theme='dark'">Escuro</button>
+    </div>
+    <h1>Glossário do Design Kit</h1>
+    <p>Nome de cada elemento visual, a classe do kit e um exemplo real. Na dúvida, use o nome em negrito e a classe. Versão em texto, para busca: <code>GLOSSARIO.md</code> (nesta pasta). Fonte das regras: <code>DESIGN.md</code> do kit (seções 6, 7 e 9). Termos próprios de uma aplicação ficam no repositório dela.</p>
+
+    <nav class="g-indice" aria-label="Índice">
+        <a href="#marcas">Etiquetas e marcas</a><a href="#botoes">Botões</a><a href="#avisos">Avisos e estados</a>
+        <a href="#camadas">Camadas</a><a href="#conteineres">Contêineres</a><a href="#listas">Tabelas e listas</a>
+        <a href="#formularios">Formulários</a><a href="#evite">Termos a evitar</a>
+    </nav>
+
+    <h2 id="marcas">Etiquetas e marcas</h2>
+
+    <section class="g-termo">
+        <div>
+            <h3>Etiqueta (tag)</h3>
+            <p><code>.cm-tag</code> + variante. Estado curto, módulo, chave, local.</p>
+            <p class="g-nao">Não chame de pílula, label, badge nem chip.</p>
+        </div>
+        <div class="g-ex">
+            <span class="cm-tag">Padrão</span>
+            <span class="cm-tag cm-tag--success">Sucesso</span>
+            <span class="cm-tag cm-tag--warning">Atenção</span>
+            <span class="cm-tag cm-tag--danger">Erro</span>
+            <span class="cm-tag cm-tag--muted">Neutra</span>
+            <span class="cm-tag cm-tag--solid">Alarme (cheia)</span>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Opção sim/não como etiqueta</h3>
+            <p><code>.cm-tag</code> com <code>bi-check-circle-fill</code> (ligada) e <code>.cm-tag--off</code> com <code>bi-x-circle</code> (desligada, sem risco).</p>
+        </div>
+        <div class="g-ex">
+            <span class="cm-tag cm-tag--success"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Log detalhado</span>
+            <span class="cm-tag cm-tag--off"><i class="bi bi-x-circle" aria-hidden="true"></i>Modo de teste</span>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Etiqueta-filtro</h3>
+            <p><code>.cm-tag-filter</code> sobre uma etiqueta: contagem que também filtra a lista. Ativa quando <code>.is-active</code>.</p>
+        </div>
+        <div class="g-ex">
+            <button type="button" class="cm-tag cm-tag--success cm-tag-filter">Ativos 2</button>
+            <button type="button" class="cm-tag cm-tag--warning cm-tag-filter is-active">Requer atenção 1 <i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Selo (perfil Operação)</h3>
+            <p><code>.ct-tag</code>, cantos de 3 px. É o mesmo papel da etiqueta nas telas de toque (tablet, totem, KDS). Só existe no perfil Operação; no admin use a etiqueta.</p>
+        </div>
+        <div class="g-sem">Só nas telas do perfil Operação.</div>
+    </section>
+
+    <h2 id="botoes">Botões</h2>
+
+    <section class="g-termo">
+        <div>
+            <h3>Botão</h3>
+            <p><code>.cm-btn</code> (32 px). Principal: <code>.cm-btn--primary</code>. Menor: <code>.cm-btn--sm</code> (28 px).</p>
+        </div>
+        <div class="g-ex">
+            <button type="button" class="cm-btn">Comum</button>
+            <button type="button" class="cm-btn cm-btn--primary">Principal</button>
+            <button type="button" class="cm-btn cm-btn--sm">Menor</button>
+            <button type="button" class="cm-btn" disabled>Desabilitado</button>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Grupo de botões</h3>
+            <p><code>.cm-btn-group</code>. Botões com moldura lado a lado formam sempre um grupo, o principal na ponta direita, sem ícone. Alternância: <code>.cm-btn-group--compact</code> com <code>.cm-btn--toggle</code>.</p>
+        </div>
+        <div class="g-ex g-ex--col">
+            <div class="cm-btn-group" role="group"><button type="button" class="cm-btn">Cancelar</button><button type="button" class="cm-btn cm-btn--primary">Salvar</button></div>
+            <div class="cm-btn-group cm-btn-group--compact" role="group"><button type="button" class="cm-btn cm-btn--toggle is-active">Lista</button><button type="button" class="cm-btn cm-btn--toggle">Kanban</button></div>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Botão de ícone (ação de linha)</h3>
+            <p><code>.cm-icon-btn</code>. Só ícone, sem moldura, com <code>title</code> e <code>aria-label</code>. Destrutiva por último (<code>.cm-icon-btn--danger</code>).</p>
+        </div>
+        <div class="g-ex">
+            <button type="button" class="cm-icon-btn" title="Editar" aria-label="Editar"><i class="bi bi-pencil-square" aria-hidden="true"></i></button>
+            <button type="button" class="cm-icon-btn" title="Copiar" aria-label="Copiar"><i class="bi bi-copy" aria-hidden="true"></i></button>
+            <button type="button" class="cm-icon-btn cm-icon-btn--danger" title="Excluir" aria-label="Excluir"><i class="bi bi-trash3" aria-hidden="true"></i></button>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Ação destrutiva secundária</h3>
+            <p><code>.cm-btn--danger-text</code>. Botão comum com o texto em vermelho, à esquerda do rodapé, fora do grupo Cancelar | Confirmar.</p>
+        </div>
+        <div class="g-ex"><button type="button" class="cm-btn cm-btn--danger-text">Excluir material</button></div>
+    </section>
+
+    <h2 id="avisos">Avisos e estados</h2>
+
+    <section class="g-termo">
+        <div>
+            <h3>Aviso</h3>
+            <p><code>.cm-notice</code> (neutro, <code>--success</code>, <code>--warning</code>, <code>--danger</code>). Situação ou conexão; não bloqueia.</p>
+            <p class="g-nao">Não confunda com alerta.</p>
+        </div>
+        <div class="g-ex g-ex--col">
+            <div class="cm-notice cm-notice--success" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i><span>Conectado ao servidor.</span></div>
+            <div class="cm-notice cm-notice--warning"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>Há materiais sem local de produção.</span></div>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Alerta</h3>
+            <p><code>.cm-alert</code>. Erro que bloqueia a tarefa, com a causa e o próximo passo.</p>
+        </div>
+        <div class="cm-alert" role="alert">
+            <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>
+            <div><p><strong>Não foi possível mover</strong></p><p>O local de destino não existe mais. Atualize a lista.</p></div>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Vazio</h3>
+            <p><code>.cm-empty</code>, ícone e uma frase. Dentro de um painel ou de uma tabela.</p>
+        </div>
+        <div class="cm-panel"><div class="cm-empty"><i class="bi bi-inbox" aria-hidden="true"></i><div><strong>Nenhum local</strong><span>Crie o primeiro local de produção.</span></div></div></div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Carregamento</h3>
+            <p><code>bi-arrow-repeat cm-spin</code>. O modal global "Aguarde..." (<code>#colibriModalLoading</code>) cobre as chamadas à API.</p>
+        </div>
+        <div class="g-ex"><i class="bi bi-arrow-repeat cm-spin" aria-hidden="true"></i> Carregando…</div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Notificação</h3>
+            <p>Mensagem curta no canto superior direito (PNotify, via <code>Notificacao.sucesso/erro</code>). Some sozinha; é o lugar do "Desfazer".</p>
+        </div>
+        <div class="g-sem">Aparece na tela; não tem classe própria do kit.</div>
+    </section>
+
+    <h2 id="camadas">Camadas</h2>
+
+    <section class="g-termo">
+        <div>
+            <h3>Diálogo</h3>
+            <p><code>.cm-dialog</code>. Pergunta ou formulário curto sobre a página; o botão principal é o da direita, inclusive ao excluir. Com Bootstrap 3 e AngularJS vem do <code>.modal</code> do Bootstrap, adaptado pelo <code>colibri-ui.bootstrap3.css</code>.</p>
+            <p class="g-nao">Não chame de popup nem de modal na conversa de design.</p>
+        </div>
+        <div class="cm-dialog" role="dialog" aria-labelledby="g-dlg">
+            <div class="cm-dialog__head"><button type="button" class="cm-dialog__close" aria-label="Fechar">&times;</button><h2 class="cm-dialog__title" id="g-dlg">Excluir local</h2></div>
+            <div class="cm-dialog__body">Excluir <strong>Cozinha fria</strong>? Os materiais passam para o destino escolhido.</div>
+            <div class="cm-dialog__foot"><button type="button" class="cm-btn">Cancelar</button><button type="button" class="cm-btn cm-btn--primary">Excluir</button></div>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Painel lateral (gaveta)</h3>
+            <p><code>.cm-drawer</code> (aberto com <code>.is-open</code>). Desliza da direita, 420 px.</p>
+        </div>
+        <div class="cm-drawer is-open" role="dialog" aria-label="Histórico">
+            <div class="cm-drawer__head"><h5>Histórico</h5><button type="button" class="cm-icon-btn cm-drawer__close" aria-label="Fechar"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+            <div class="cm-drawer__body"><div class="cm-drawer__item"><div class="cm-drawer__item-meta"><div class="cm-drawer__item-title">admin</div><div class="cm-drawer__item-time">06/12/2026 10:12</div></div><div class="cm-drawer__item-text">Moveu 3 materiais para Cozinha.</div></div></div>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Menu suspenso</h3>
+            <p><code>.cm-menu</code>. Itens de 32 px, o atual em azul com marca; título com <code>.cm-menu__title</code>, destrutiva por último depois de <code>.cm-menu__sep</code>.</p>
+        </div>
+        <ul class="cm-menu"><li><a href="#"><span>Editar</span></a></li><li><a href="#"><span>Duplicar</span></a></li></ul>
+    </section>
+
+    <h2 id="conteineres">Contêineres</h2>
+
+    <section class="g-termo">
+        <div>
+            <h3>Painel</h3>
+            <p><code>.cm-panel</code>. Superfície com moldura que agrupa um formulário (<code>.cm-panel.cm-form</code>) ou uma tabela. É o "quadro" comum da página.</p>
+            <p class="g-nao">Não confunda com painel lateral (gaveta) nem com painel de operação.</p>
+        </div>
+        <div class="cm-panel cm-form"><div class="cm-field"><label class="cm-field__label" for="g-p">Nome</label><input class="cm-input" id="g-p" value="Cozinha"></div></div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Cartão</h3>
+            <p><code>.cm-card</code>. Só na página inicial e em resumos de poucos fatos: ícone, título, etiqueta, valor e uma linha de apoio.</p>
+            <p class="g-nao">No perfil Produção, "card" é o <code>.cp-card</code> do KDS, outra coisa.</p>
+        </div>
+        <a class="cm-card" href="#">
+            <div class="cm-card__head"><i class="bi bi-box-seam cm-card__icon" aria-hidden="true"></i><h2 class="cm-card__title">Materiais</h2><span class="cm-tag cm-tag--warning">3 pendentes</span><i class="bi bi-chevron-right cm-card__go" aria-hidden="true"></i></div>
+            <div class="cm-card__value">51<small>cadastrados</small></div>
+            <div class="cm-card__meta">Última alteração hoje</div>
+        </a>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Barra de ferramentas</h3>
+            <p><code>.cm-toolbar</code>. Primeira linha da página: busca ou contexto à esquerda; estado (aviso) e grupo de ações à direita (<code>.cm-toolbar__end</code>).</p>
+        </div>
+        <div class="cm-toolbar"><span class="cm-section__hint--toolbar">Busque um material para ver onde ele é produzido.</span><div class="cm-toolbar__end"><button type="button" class="cm-btn cm-btn--primary">Novo local</button></div></div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Seção</h3>
+            <p><code>.cm-section__head</code>: título (<code>.cm-section__title</code>), contagem (<code>.cm-section__count</code>) e ferramentas à direita (<code>.cm-section__tools</code>).</p>
+        </div>
+        <div class="cm-section__head"><h2 class="cm-section__title">Materiais</h2><span class="cm-section__count">17</span><div class="cm-section__tools"><button type="button" class="cm-btn cm-btn--sm">Expandir</button></div></div>
+    </section>
+
+    <h2 id="listas">Tabelas e listas</h2>
+
+    <section class="g-termo">
+        <div>
+            <h3>Tabela</h3>
+            <p><code>.cm-table</code> com colunas em <code>--cm-cols</code>; linha = <code>.cm-table__item</code> &gt; <code>.cm-table__row</code>. Cabeçalho ordenável: <code>.cm-sort</code> com uma só seta. Números à direita (<code>.cm-cell--end</code>).</p>
+        </div>
+        <div class="cm-table" style="--cm-cols: minmax(0,1fr) 90px 80px">
+            <div class="cm-table__head"><button type="button" class="cm-sort is-active"><span>Material</span><i class="bi bi-arrow-up cm-sort__icon" aria-hidden="true"></i></button><span>Local</span><span class="cm-cell--end">Código</span></div>
+            <div class="cm-table__item"><div class="cm-table__row"><div class="cm-cell cm-cell--main"><span class="cm-cell__title">Alc contra filé</span></div><div class="cm-cell"><span class="cm-tag cm-tag--muted">Cozinha</span></div><div class="cm-cell cm-cell--end">431</div></div></div>
+            <div class="cm-table__item"><div class="cm-table__row"><div class="cm-cell cm-cell--main"><span class="cm-cell__title">Adicional arroz</span></div><div class="cm-cell"><span class="cm-tag cm-tag--warning">Sem local</span></div><div class="cm-cell cm-cell--end">487</div></div></div>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Alça de arrasto</h3>
+            <p><code>.cm-drag-handle</code> com <code>bi-grip-vertical</code>. É o único ponto que arrasta; a linha inteira nunca.</p>
+        </div>
+        <div class="g-ex"><span class="cm-drag-handle" title="Arraste para mudar a ordem" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span></div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Seta de detalhes</h3>
+            <p><code>.cm-disclosure</code>. Chevron na linha do título que gira ao abrir.</p>
+        </div>
+        <div class="g-ex">
+            <button type="button" class="cm-disclosure" aria-expanded="false" aria-label="Mostrar detalhes"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="cm-disclosure is-open" aria-expanded="true" aria-label="Ocultar detalhes"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </div>
+    </section>
+
+    <h2 id="formularios">Formulários</h2>
+
+    <section class="g-termo">
+        <div>
+            <h3>Campo</h3>
+            <p><code>.cm-field</code>: rótulo sempre visível (<code>.cm-field__label</code>), controle <code>.cm-input</code> (32 px) e erro <code>.cm-field__error</code>.</p>
+        </div>
+        <div class="g-ex g-ex--col">
+            <div class="cm-field"><label class="cm-field__label" for="g-c1">Nome do local</label><input class="cm-input" id="g-c1" value="Cozinha"></div>
+            <div class="cm-field is-invalid"><label class="cm-field__label" for="g-c2">Nome</label><input class="cm-input" id="g-c2" value=""><div class="cm-field__error">Informe o nome.</div></div>
+        </div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Campo com unidade</h3>
+            <p><code>.cm-input-group</code> com <code>.cm-input-addon</code>: campo e botão, prefixo ou sufixo unidos.</p>
+        </div>
+        <div class="cm-input-group"><input class="cm-input" value="60" aria-label="Tempo"><span class="cm-input-addon">s</span></div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Chave liga/desliga</h3>
+            <p><code>.cm-switch</code>, com "Sim"/"Não" escrito. Para ligar ou desligar um recurso ou item; nunca caixa de seleção.</p>
+        </div>
+        <div class="g-ex"><label class="cm-switch"><input type="checkbox" role="switch" checked aria-label="Ativo"><span aria-hidden="true" data-on="Sim" data-off="Não">Sim</span></label></div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Caixa de seleção</h3>
+            <p><code>.cm-check</code>. Escolher itens de uma lista, marcar opções de um conjunto ou aceitar um termo.</p>
+        </div>
+        <div class="cm-check-list"><label class="cm-check"><input type="checkbox" checked><span>Alc contra filé</span></label><label class="cm-check"><input type="checkbox"><span>Adicional arroz</span></label></div>
+    </section>
+
+    <section class="g-termo">
+        <div>
+            <h3>Opções exclusivas com descrição</h3>
+            <p><code>.cm-choices</code> / <code>.cm-choice</code>: lado a lado, a escolhida em azul-claro.</p>
+        </div>
+        <div class="cm-choices"><label class="cm-choice is-active"><input type="radio" name="g-modo" checked><span class="cm-choice__body"><strong>Automático</strong><span>Aplica assim que chegar.</span></span></label><label class="cm-choice"><input type="radio" name="g-modo"><span class="cm-choice__body"><strong>Manual</strong><span>Aplica quando a pessoa decidir.</span></span></label></div>
+    </section>
+
+    <h2 id="evite">Termos a evitar</h2>
+
+    <section class="g-termo">
+        <div><h3>Pílula</h3></div>
+        <div>
+            <p>Não é nome de componente. É uma forma que o kit evita: botões, abas e selos em pílula são proibidos (<code>DESIGN.md</code>, seção 9, "Não faça"). A única exceção é a tag de alérgeno do perfil Produção. A etiqueta comum já tem canto de 10 px: use <b>etiqueta</b> ou <b>tag</b>.</p>
+        </div>
+    </section>
+    <section class="g-termo">
+        <div><h3>Label, badge, chip</h3></div>
+        <div>
+            <p><b>Label</b> é só o rótulo de um campo (<code>.cm-field__label</code>). <b>Badge</b> e <b>chip</b> não existem no kit: são a <b>etiqueta</b> (<code>.cm-tag</code>).</p>
+        </div>
+    </section>
+    <section class="g-termo">
+        <div><h3>Popup, modal, toast</h3></div>
+        <div>
+            <p>Diga <b>diálogo</b> (<code>.cm-dialog</code>) para a janela de pergunta, <b>notificação</b> para a mensagem do canto da tela e <b>gaveta</b> ou <b>painel lateral</b> (<code>.cm-drawer</code>) para o que desliza da direita. O <code>confirm()</code> e o <code>alert()</code> do navegador não são permitidos.</p>
+        </div>
+    </section>
+</div>
+</body>
+</html>

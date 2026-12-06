@@ -21,6 +21,7 @@ Kit da linha visual comum das aplicações Colibri, para adotar em qualquer uma 
 | `colibri-ui.devexpress.css` | Adaptador opcional para DevExpress Blazor (temas Fluent, clássicos e Bootstrap externo) e DevExtreme (React etc.): leva a fonte do kit aos elementos internos e popups dos componentes e, no DevExtreme, a DataGrid e a caixa de seleção à anatomia e aos tokens de `.cm-table`, nos dois temas. |
 | `logos/` | `colibri-colorido.svg`, marca-d'água obrigatória da página inicial (`.cm-page--home`); `colibri.ico`, ícone da aba de toda aplicação Colibri (16 a 256 px); `colibri-marca.svg`, marca da tela de entrada e das páginas de erro (o colibri branco sobre o quadrado azul). |
 | `exemplo.html` | Página de demonstração com a marcação de cada componente. Abra direto no navegador. `exemplo.html#historico` abre o painel lateral; `exemplo.html#inicio` mostra a marca-d'água da página inicial; `exemplo.html#listas` mostra listas lado a lado; `exemplo.html#escuro` abre no tema escuro (a alternância fica na barra superior). |
+| `GLOSSARIO.md` e `glossario.html` | Vocabulário do kit: o nome de cada elemento visual (etiqueta, selo, botão, aviso, alerta, diálogo, painel lateral, painel, cartão, tabela, campo…), a classe, para que serve e como não chamar (pílula, label, badge, chip, popup, toast). O `.md` é o índice para busca; o `.html` desenha cada termo com os CSS desta pasta, nos dois temas. Termos próprios de uma aplicação ficam no repositório dela. |
 | `exemplo-entrada.html` | Tela de entrada (login) com a marca, o cartão e a credencial recusada; `#erro` mostra a página de erro no mesmo cartão e `#escuro` abre no tema escuro. |
 | `fonts/` | Google Sans Flex e Google Sans Mono (WOFF2), servidas localmente. |
 | `icons/` | Bootstrap Icons 1.13.1 (fonte local). Em projetos com npm, prefira `npm install bootstrap-icons`. |
@@ -77,6 +78,10 @@ Kit da linha visual comum das aplicações Colibri, para adotar em qualquer uma 
 ## Versões
 
 Mais recente no topo. Todos os arquivos do kit são mantidos à mão.
+
+- **06/12/2026 (glossário do kit):** `GLOSSARIO.md` e `glossario.html` passam a ser a fonte única da terminologia do kit, para todos os projetos.
+  - **Regra:** nenhuma regra visual nova. Fixa o vocabulário: "etiqueta" (`.cm-tag`) e não pílula, label, badge ou chip (pílula é forma proibida, com a única exceção da tag de alérgeno do perfil Produção); "aviso" (`.cm-notice`) é diferente de "alerta" (`.cm-alert`); "painel lateral" (`.cm-drawer`) é diferente de "painel" (`.cm-panel`); diga diálogo, painel lateral e notificação, não modal, popup e toast.
+  - **Implementação:** os dois arquivos novos, a linha na tabela de conteúdo e a frase no começo do `DESIGN.md`. Os dois arquivos não são copiados para o projeto (como o `exemplo.html`).
 
 - **04/12/2026 (React com a `react-lib`):** nenhuma mudança nos arquivos do kit; a skill passa a dizer como um projeto React usa os componentes da `react-lib` (`componentes/`).
   - **Regra:** nenhuma regra visual nova. A lib entra como submódulo git (`_lib-react`) e a versão é o commit apontado: sem tag, sem npm; atualizar é subir o ponteiro. O projeto carrega o `colibri-ui.css` dele, depois o `react-components.css` da lib, e não importa o `colibri-ui/` de dentro da lib (cópia que anda atrasada). Prefixo `cr-` é da lib. A lib é só do perfil Admin: nunca nas telas de toque nem no painel de chamados.
