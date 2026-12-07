@@ -6,7 +6,7 @@ argument-hint: --prompt "descrição do pedido, ou chave ou link do Jira" [--mod
 
 # Triar pedido para SDD
 
-A triagem gasta pouco para evitar gastar muito: levanta sinais com evidência, aplica uma rubrica e recomenda um nível; o humano decide. Orçamento: até dez buscas ou leituras pontuais, sem build nem testes. Triagem que precisa de mais que isso para entender o pedido já indica `sdd-completo` e conta como sinal de `sdd-egm`.
+A triagem gasta pouco para evitar gastar muito: levanta sinais com evidência, aplica uma rubrica e recomenda um nível; o humano decide. Orçamento: até dez buscas ou leituras pontuais, mais até três para medir um sinal decisivo (passo 3), sem build nem testes. Triagem que precisa de mais que isso para entender o pedido já indica `sdd-completo` e conta como sinal de `sdd-egm`.
 
 | Nível | Caminho |
 | --- | --- |
@@ -22,37 +22,38 @@ A triagem gasta pouco para evitar gastar muito: levanta sinais com evidência, a
 
    | Sinal | Pergunta |
    | --- | --- |
-   | S1 Contrato público | Altera o que um consumidor envia ou recebe: rota ou payload de API, DTO serializado, schema ou script de banco, formato de arquivo ou configuração? Mudança só em texto de documentação (descrição, exemplo, agrupamento) conta como ausente. |
-   | S2 Área crítica | Toca área que as instruções locais declaram crítica ou que exige skill de risco (ex.: caixa, vendas, pagamento, fiscal, autenticação, bloqueios)? |
+   | S1 Contrato público | Altera de forma incompatível o que um consumidor envia ou recebe: rota ou payload de API, DTO serializado, contexto de evento, formato de arquivo ou configuração? Incompatível é campo removido, renomeado, ou com tipo ou significado novo; campo opcional acrescentado conta como ausente. Schema ou script de banco conta sempre. Mudança só em texto de documentação (descrição, exemplo, agrupamento) conta como ausente. |
+   | S2 Área crítica | Toca área que as instruções locais declaram crítica ou que exige skill de risco? Sem declaração nas instruções locais, use como críticas caixa, vendas, pagamento, fiscal, autenticação e bloqueios. |
    | S3 Concorrência | Envolve transação, bloqueio, idempotência, fila ou estado compartilhado? |
    | S4 Raio de impacto | Quantos arquivos de produção, módulos e callers transitivos mudam de comportamento? |
    | S5a Decisão de produto aberta | Há requisito ambíguo ou decisão de produto sem resposta? |
    | S5b Decisão arquitetural aberta | Há mais de uma arquitetura defensável (modelo de dados, fronteira de componente, persistência, protocolo, concorrência) que o código existente não decide? |
    | S6 Obrigações | Quantos comportamentos observáveis distintos o pedido exige? |
-   | S7 Testes | Existem testes que exercem o comportamento, ou cabe um teste de regressão direto? |
-   | S8 Reversibilidade | Persiste dado, migra estado ou dispara ação externa difícil de desfazer? |
+   | S7 Testes | Existem testes que exercem o comportamento, ou cabe um teste de regressão direto? Quando a suíte do repositório não roda, vale um roteiro de aceite manual com evidência verificável antes e depois (consulta, log ou arquivo). |
+   | S8 Reversibilidade | A mudança passa a persistir dado, migrar estado ou disparar ação externa difícil de desfazer? |
    | S9 Sem precedente | O pedido cria componente, subsistema, integração ou modelo de dados sem padrão equivalente no repositório para seguir? |
 
+   Mudança de comportamento é a diferença para o último comportamento correto, não para o código atual com defeito. Uma correção que restaura o comportamento de um commit identificado, sem acrescentar comportamento, gravação ou ação externa, não conta S2, S3 nem S8. Campo opcional acrescentado a um payload ou contexto de evento não é comportamento novo. Registre como evidência o commit causador e a versão anterior (`git show <commit>^:<arquivo>`).
    **Saída:** todo sinal preenchido com evidência ou `não medido`.
 3. **Recomendar.** Aplique a rubrica, cujos limiares são ponto de partida calibrável pelo log de triagem:
    - `sdd-completo` quando qualquer um vale: S1, S2 com mudança de comportamento, S5a, S5b, S8, S6 acima de três obrigações ou S4 em mais de um módulo.
    - `sdd-egm` quando `sdd-completo` vale e pelo menos dois destes também: S5b, S9, S4 em três ou mais módulos ou atravessando fronteira de processo ou serviço, orçamento da triagem esgotado sem entender o pedido. Pelo menos um deles precisa de evidência `caminho:linha`; sinais `não medido` sozinhos não sobem o nível para `sdd-egm`. O nível pesa a incerteza do desenho, não o risco: risco alto sobre padrão conhecido continua `sdd-completo`.
-   - `pontual` quando todos valem: um módulo, até três arquivos de produção, nenhum de S1, S2, S3, S5a, S5b ou S8, comportamento esperado inequívoco e teste de regressão viável (S7).
+   - `pontual` quando todos valem: um módulo, até três arquivos de produção, nenhum de S1, S2, S3, S5a, S5b ou S8, comportamento esperado inequívoco e verificação viável (S7: teste de regressão ou roteiro de aceite manual). Uma regressão nesse tamanho, com commit causador identificado e correção que o pedido descreve, fica aqui mesmo em área crítica.
    - `sdd-enxuto` nos demais casos.
-   Sinal `não medido` que decidiria o nível conta como presente.
+   Antes de contar como presente um sinal `não medido` que decidiria o nível, use até três leituras extras para medi-lo. Se ele continuar `não medido`, conta como presente.
    **Saída:** nível da rubrica com os sinais decisivos.
-4. **HIL 0.** Apresente o nível que a rubrica recomenda, os sinais decisivos com evidência e o que cada nível custa em artefatos, HILs e revisão. Pergunte com a ferramenta de pergunta disponível, recomendado primeiro. Silêncio mantém a decisão pendente. Com `--modo auto`, não pergunte, salvo quando a rubrica indicar `sdd-egm`, cuja Fase Elefante depende do humano: o nível da rubrica é a decisão, registrada como autônoma, e o protocolo de `references/modo-autonomo.md` da skill `sdd-orquestrar-fluxo` vale daqui em diante. Acrescente uma linha a `tasks/triagem-log.jsonl` com data, pedido resumido, chave do Jira quando houver, sinais, nível da rubrica e decisão humana, ou `autonoma` no modo auto.
+4. **HIL 0.** Apresente o nível que a rubrica recomenda, os sinais decisivos com evidência e o que cada nível custa em artefatos, HILs e revisão. Pergunte com a ferramenta de pergunta disponível, recomendado primeiro. Silêncio mantém a decisão pendente. Com `--modo auto`, não pergunte, salvo quando a rubrica indicar `sdd-egm`, cuja Fase Elefante depende do humano, ou `sdd-completo`, porque o custo desse processo pesa mais que uma pergunta no início. Fora desses casos, o nível da rubrica é a decisão, registrada como autônoma, e o protocolo de `references/modo-autonomo.md` da skill `sdd-orquestrar-fluxo` vale daqui em diante. Acrescente uma linha a `tasks/triagem-log.jsonl` com data, pedido resumido, chave do Jira quando houver, sinais, nível da rubrica e decisão humana, ou `autonoma` no modo auto. Uma decisão humana posterior sobre o mesmo pedido entra como linha nova com `correcao_de`, para calibrar a rubrica.
    **Saída:** nível decidido pelo humano e registrado.
 5. **Seguir.** `sdd-egm`, `sdd-completo` e `sdd-enxuto` voltam a `sdd-orquestrar-fluxo`, repassando `--modo` e `--log-decisoes` quando informados, e o fluxo registra a triagem como decisão em `workflow.md` e o nível em `nivel` do checkpoint; em `sdd-enxuto`, registre também a fusão de HIL 1 e HIL 2 como modificação de paradas. `pontual` segue o ramo abaixo.
    **Saída:** próximo passo iniciado no caminho decidido.
 
 ## Ramo pontual
 
-1. **Implementar.** Faça a menor mudança coerente com teste de regressão que falha antes e passa depois, ou teste de comportamento quando não houver defeito. Valide com as skills de validação do repositório.
-   **Saída:** mudança aplicada e teste com resultado registrado antes e depois.
-2. **Alarme.** Pare e volte ao passo 2 com a evidência nova quando o diff passar do limite de arquivos decidido no HIL 0 (padrão: três de produção), tocar S1, S2, S3 ou S8, ou surgir decisão de produto. A mudança feita permanece no worktree como evidência; descartá-la é decisão humana.
+1. **Implementar.** Faça a menor mudança coerente com teste de regressão que falha antes e passa depois, ou teste de comportamento quando não houver defeito. Quando S7 aceitou roteiro de aceite manual, grave o roteiro com a consulta de evidência e registre o resultado antes (dado existente ou versão atual) e depois. Valide com as skills de validação do repositório.
+   **Saída:** mudança aplicada e teste ou roteiro com resultado registrado antes e depois.
+2. **Alarme.** Pare e volte ao passo 2 com a evidência nova quando o diff passar do limite de arquivos decidido no HIL 0 (padrão: três de produção), tocar S1, acrescentar comportamento que conte S2, S3 ou S8, ou surgir decisão de produto. A mudança feita permanece no worktree como evidência; descartá-la é decisão humana.
    **Saída:** diff conferido dentro do limite, ou triagem reaberta com a evidência nova.
 3. **Revisar.** Revise o diff com a skill de revisão do repositório ou a revisão nativa do host.
    **Saída:** achados da revisão corrigidos ou levados ao humano.
 4. **Entregar.** Faça commit só quando pedido, pela skill `commit`.
-   **Saída:** entrega no estado pedido, com teste de regressão e revisão como evidência.
+   **Saída:** entrega no estado pedido, com teste de regressão ou roteiro executado e revisão como evidência.

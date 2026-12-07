@@ -59,7 +59,7 @@ Ao escalonar: conclua antes as unidades independentes, grave o checkpoint com `s
 
 | Gate | Decisão autônoma |
 | --- | --- |
-| HIL 0 | Nível da rubrica de `sdd-triar`; `pontual` segue o ramo pontual dela. Rubrica em `sdd-egm` escalona o HIL 0, porque a Fase Elefante seguinte depende do humano |
+| HIL 0 | Nível da rubrica de `sdd-triar`; `pontual` segue o ramo pontual dela. Escalona o HIL 0 quando a rubrica dá `sdd-egm`, porque a Fase Elefante seguinte depende do humano, e quando ela dá `sdd-completo`, conforme o passo 4 de `sdd-triar` |
 | Fase Elefante (entrevista, HIL Hipótese, HIL Brief) | Não decide: pergunta ao humano como no modo monitorado, porque a fase existe para colher o julgamento dele. O modo auto passa a decidir a partir do brief aprovado |
 | Recorte de PRDs ou frentes | A divisão proposta pela skill dona |
 | HIL 1 | Aprova o PRD depois da conferência de cobertura; pendência bloqueante vira premissa registrada ou escalonamento |
