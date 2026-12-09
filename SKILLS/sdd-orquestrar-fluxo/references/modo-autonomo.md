@@ -65,7 +65,8 @@ Ao escalonar: conclua antes as unidades independentes, grave o checkpoint com `s
 | HIL 1 | Aprova o PRD depois da conferência de cobertura; pendência bloqueante vira premissa registrada ou escalonamento |
 | Resolução de design e teto de design | Seção Revisão de design, abaixo |
 | Refatoração preparatória | Segue a recomendação da TechSpec |
-| HIL 2 | Aprova TechSpec e plano depois das conferências da skill; autoriza implementação e correções dentro do contrato |
+| HIL 2 | Aprova TechSpec e plano depois das conferências da skill; autoriza implementação e correções dentro do contrato. Não gera protótipo de interface: registra a oferta como pendência para o HIL 3 |
+| Paralelismo | Sequencial, com a recomendação registrada no log: o modo paralelo cria commits, e commit sem humano não é decisão deste protocolo. Só executa por raias quando o usuário já tiver dado `Decisão: paralelo` para esta feature; nesse caso, criar a branch `sdd/[slug]`, os worktrees e os commits locais já está autorizado pela decisão e não escalona |
 | Exceção | Rubrica de escalonamento |
 | Ressalvas | Corrige as ressalvas que cabem no contrato aprovado sem ampliar escopo; as demais viram pendências aceitas no log |
 | Conferência visual | Registra o roteiro como aceite manual pendente e segue para a revisão |
