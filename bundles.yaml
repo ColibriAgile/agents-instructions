@@ -6,6 +6,13 @@
 
 repo: ColibriAgile/agents-instructions
 
+channels:
+  production:
+    default: true
+    description: Versão estável das skills validada para o time.
+  master:
+    description: Últimas alterações em desenvolvimento e teste.
+
 bundles:
   core:
     description: Obrigatório em todo projeto — workflow genérico, independente de stack.
