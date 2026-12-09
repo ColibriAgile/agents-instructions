@@ -79,6 +79,10 @@ Kit da linha visual comum das aplicações Colibri, para adotar em qualquer uma 
 
 Mais recente no topo. Todos os arquivos do kit são mantidos à mão.
 
+- **09/12/2026 (despacho e expedição, WIN-3351):** o vocabulário do perfil Produção segue o do Colibri.
+  - **Regra:** nenhuma regra visual nova. "Despacho" é direcionar o pedido, depois da produção, a um setor interno da loja (no KDS, a tela das entregas com a produção concluída); "expedição" é o envio do pedido para fora da loja pelo entregador. A situação do card de delivery passa a ser "da expedição", com "Expedido" no selo e "Expedir" na ação principal.
+  - **Implementação:** textos do `DESIGN.md` (telas do KDS, ícone `bi-box-seam` como "embalagem, despacho", grades de pedidos, card de delivery), `exemplo-toque.html` ("Expedir" no card de delivery), `PRODUCT.toque.template.md` e a redação dos itens da rubrica, do mapeamento e do `revisar` que citavam o despacho do delivery. Sem mudança de critério: a rubrica continua v32.
+
 - **06/12/2026 (glossário do kit):** `GLOSSARIO.md` e `glossario.html` passam a ser a fonte única da terminologia do kit, para todos os projetos.
   - **Regra:** nenhuma regra visual nova. Fixa o vocabulário: "etiqueta" (`.cm-tag`) e não pílula, label, badge ou chip (pílula é forma proibida, com a única exceção da tag de alérgeno do perfil Produção); "aviso" (`.cm-notice`) é diferente de "alerta" (`.cm-alert`); "painel lateral" (`.cm-drawer`) é diferente de "painel" (`.cm-panel`); diga diálogo, painel lateral e notificação, não modal, popup e toast.
   - **Implementação:** os dois arquivos novos, a linha na tabela de conteúdo e a frase no começo do `DESIGN.md`. Os dois arquivos não são copiados para o projeto (como o `exemplo.html`).

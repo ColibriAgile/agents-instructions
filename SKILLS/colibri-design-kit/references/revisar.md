@@ -57,7 +57,7 @@ Leia também as linhas `-`. Perder um sinal é regressão mesmo quando nenhuma l
 | diálogo ou folha de confirmação, "Desfazer" | K8 |
 | classe de superfície `.ct-app--*` ou `.ct-app--kiosk` | O1 |
 | `.cp-modo-toque` ou `.cp-modo-bump` na raiz da grade (leva o `--ct-col-min`), limite de colunas no cálculo do empilhamento | O11, R4 |
-| ícone ou rótulo da urgência na linha de origem do card de agrupamento, faixa de aviso do despacho | R6 |
+| ícone ou rótulo da urgência na linha de origem do card de agrupamento, faixa de aviso da expedição | R6 |
 | `.ct-app--vidro-*` com os tokens de `derivarVidro`, a etiqueta de vidro do `.ct-secao__titulo`, o `.ct-entrada__painel` da tela de entrada, `.ct-app--vidro-economico` | O13 |
 | `.ct-keyboard`, `.ct-keypad` ou `.ct-teclado` trocados por teclado próprio, `hidden` na camada fora de uso, `bi-shift-fill` na Maiúscula ligada | O14 |
 | `.ct-product__link` (o cartão inteiro tocável), o `.ct-product__add` de um cartão ou o `aria-label` dele | O12 |
