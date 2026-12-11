@@ -9,7 +9,7 @@ No modo auto, o usuário delega as decisões do fluxo para conduzir a feature do
 - `--modo auto` em `sdd-orquestrar-fluxo` ou em `sdd-triar`, que o repassa ao fluxo. O fluxo grava `mode` no checkpoint ao criá-lo e registra a ativação em `workflow.md` como decisão humana: é ela que autoriza as decisões autônomas dentro deste protocolo.
 - `decision_log` recebe `decisoes-autonomas.md` por padrão no modo auto. `--log-decisoes <caminho>` troca o arquivo (relativo à pasta da feature); `--log-decisoes false` grava `null` e desliga o log, decisão que também vai para `workflow.md`.
 - Retomada sem `--modo` mantém o modo do checkpoint. `--modo` diferente do gravado troca o modo e é registrado em `workflow.md`. Em `monitorado`, as decisões autônomas anteriores continuam válidas.
-- Com recorte em vários PRDs ou frentes, cada checkpoint aberto herda `nivel`, `mode` e `decision_log`.
+- Com recorte em vários PRDs ou frentes, cada checkpoint aberto herda `nivel`, `mode`, `decision_log` e `jira`.
 - O nível escolhido por `sdd-triar` em modo auto, antes de existir a pasta da feature, vira a primeira entrada do log quando o fluxo cria a pasta.
 
 ## Conferir o ContextBrake
@@ -61,11 +61,14 @@ Ao escalonar: conclua antes as unidades independentes, grave o checkpoint com `s
 | --- | --- |
 | HIL 0 | Nível da rubrica de `sdd-triar`; `pontual` segue o ramo pontual dela. Escalona o HIL 0 quando a rubrica dá `sdd-egm`, porque a Fase Elefante seguinte depende do humano, e quando ela dá `sdd-completo`, conforme o passo 4 de `sdd-triar` |
 | Fase Elefante (entrevista, HIL Hipótese, HIL Brief) | Não decide: pergunta ao humano como no modo monitorado, porque a fase existe para colher o julgamento dele. O modo auto passa a decidir a partir do brief aprovado |
+| Repositório | Coluna "Modo auto" de [repositorio-git.md](repositorio-git.md): atualiza só a branch atrás do upstream com a árvore limpa e segue nos demais casos, sem trocar de branch nem enviar |
 | Recorte de PRDs ou frentes | A divisão proposta pela skill dona |
+| Chamado e versão | Não cria chamado no Jira; decide a versão pela coluna "Modo auto" de [chamado-jira.md](chamado-jira.md) |
 | HIL 1 | Aprova o PRD depois da conferência de cobertura; pendência bloqueante vira premissa registrada ou escalonamento |
 | Resolução de design e teto de design | Seção Revisão de design, abaixo |
 | Refatoração preparatória | Segue a recomendação da TechSpec |
 | HIL 2 | Aprova TechSpec e plano depois das conferências da skill; autoriza implementação e correções dentro do contrato. Não gera protótipo de interface: registra a oferta como pendência para o HIL 3 |
+| Specs no Git | Não commita nem envia: registra o versionamento das specs como pendência para o HIL 3 |
 | Paralelismo | Sequencial, com a recomendação registrada no log: o modo paralelo cria commits, e commit sem humano não é decisão deste protocolo. Só executa por raias quando o usuário já tiver dado `Decisão: paralelo` para esta feature; nesse caso, criar a branch `sdd/[slug]`, os worktrees e os commits locais já está autorizado pela decisão e não escalona |
 | Exceção | Rubrica de escalonamento |
 | Ressalvas | Corrige as ressalvas que cabem no contrato aprovado sem ampliar escopo; as demais viram pendências aceitas no log |

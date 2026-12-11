@@ -1,5 +1,7 @@
 # PRD — [nome da feature]
 
+**Chamado:** [chave do Jira, ex.: `WIN-1234`; remova a linha sem chamado]
+
 ## Problema e contexto
 
 [Problema, usuários afetados e razão para resolver agora.]

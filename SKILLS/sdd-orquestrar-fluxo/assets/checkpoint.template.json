@@ -4,6 +4,7 @@
   "feature": "",
   "workspace": "",
   "nivel": "sdd-completo",
+  "jira": null,
   "phase": "produto",
   "status": "ativo",
   "safe_to_stop": false,

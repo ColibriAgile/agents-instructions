@@ -11,6 +11,7 @@ Ao criar o primeiro checkpoint, leia integralmente [../assets/checkpoint.templat
 | `schema_version`, `generation` | Versão 1; geração cresce a cada gravação confirmada |
 | `feature`, `workspace`, `owner_session` | Slug, diretório absoluto resolvido do repositório e ID real da sessão, ou `null` se indisponível |
 | `mode`, `decision_log` | `monitorado` (padrão; chave ausente vale o mesmo) ou `auto`, conforme [modo-autonomo.md](modo-autonomo.md); caminho do log de decisões autônomas relativo à pasta da feature, ou `null` |
+| `jira` | Chave do chamado do Jira associado (tarefa ou épico), conforme [chamado-jira.md](chamado-jira.md); chave ausente vale `null` |
 | `nivel` | Nível decidido no HIL 0: `sdd-egm`, `sdd-completo` ou `sdd-enxuto`; chave ausente vale `sdd-completo` |
 | `phase` | `conceito` (Fase Elefante do nível `sdd-egm`), `produto`, `projeto-plano`, `implementacao`, `revisao`, `correcoes`, `aceite` ou `concluido` |
 | `status`, `safe_to_stop` | `ativo`, `aguardando-hil`, `pausado`, `bloqueado` ou `concluido`; seguro para troca somente sem gravações, exploradores ou processos pendentes e com persistência conferida |
@@ -42,13 +43,17 @@ Mantenha o índice preferencialmente abaixo de 8 KiB: mova detalhes para fontes 
 | Gate | Material já preparado | Decisão necessária |
 | --- | --- | --- |
 | HIL 0 | Sinais, rubrica e recomendação de `sdd-triar`; precede o checkpoint, e seu registro é a linha em `tasks/triagem-log.jsonl` mais a decisão gravada em `workflow.md` ao abrir estado | Escolher `sdd-egm`, `sdd-completo`, `sdd-enxuto` ou `pontual` |
+| Repositório | Conferência do repositório de [repositorio-git.md](repositorio-git.md): branch, principal, commits à frente e atrás e mudanças locais; precede toda gravação | Atualizar, trocar de branch, enviar ou seguir no estado atual |
 | HIL Hipótese | Hipótese ancorada em duas ou três frases no `brief.md` de `sdd-explorar-conceito` | Revisar o conceito com as lentes ou esclarecer mais |
 | HIL Brief | `brief.md` com proposta, alternativas descartadas e análise das lentes com respostas propostas | Aprovar o brief e seguir para o PRD, iterar ou encerrar mantendo o brief |
 | Resolução de design | `designreview.md` de `sdd-revisar-design` com achados classificados, escalados primeiro | Aplicar as correções propostas, decidir item a item, seguir sem aplicar ou devolver à redação |
 | Teto de design | Achados abertos e correções sem re-auditoria, por severidade, no teto ou no churn | Aceitar com pendências, rodar uma única rodada extra ou devolver à redação |
 | HIL 1 | PRD com escopo, aceite e premissas; no nível `sdd-egm`, estado da revisão de design e paráfrase da compreensão | Aprovar produto ou corrigir requisitos |
 | HIL 2 | TechSpec, DAG, tasks, riscos e validações; no nível `sdd-egm`, estado da revisão de design | Aprovar solução e execução, incluindo correções dentro do contrato |
+| Chamado | Recorte ou frentes aprovados sem chamado do Jira: texto do chamado redigido, conforme [chamado-jira.md](chamado-jira.md) | Associar a chave da branch, criar épico ou tarefa, digitar uma chave ou seguir sem chamado |
+| Versão | Versão do `versao.ini` contra a `fixVersions` do chamado associado, conforme [chamado-jira.md](chamado-jira.md) | Registrar a versão alvo ou seguir com a divergência |
 | Paralelismo | Seção `Paralelismo` de `tasks.md` com recomendação `paralelo`: raias, caminho crítico, commits locais, branch e custo; apresentado junto do HIL 2 | Executar por raias ou em sequência |
+| Specs no Git | Arquivos da feature, branch e remoto, depois do HIL 2 e antes da primeira task, conforme [repositorio-git.md](repositorio-git.md) | Commit e push, só commit ou não versionar agora |
 | Exceção | Evidência, impacto e proposta concreta | Resolver desvio de escopo/arquitetura, ambiente indispensável, risco irreversível ou estagnação |
 | Ressalvas | Resumo dos itens ressalvados na revisão, com impacto e esforço | Corrigir os itens escolhidos ou finalizar a feature |
 | Conferência visual | Roteiro de aceite manual e aplicação rodando, em feature com interface visual, antes da revisão | Aprovar o visual ou pedir ajustes dentro do contrato |
